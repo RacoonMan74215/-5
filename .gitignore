@@ -1,0 +1,9 @@
+.vs/
+bin/
+obj/
+**/bin/
+**/obj/
+**/App_Data/Keys/
+**/app.*.log
+*.user
+*.suo

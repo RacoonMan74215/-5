@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TodoApi Pro</title>
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section id="auth-view" class="auth-panel">
+            <div class="brand">
+                <span class="brand-mark">T</span>
+                <div>
+                    <h1>TodoApi Pro</h1>
+                    <p>Личные дела, категории, сроки и приоритеты</p>
+                </div>
+            </div>
+
+            <div class="auth-grid">
+                <form id="login-form" class="panel">
+                    <h2>Вход</h2>
+                    <label>Email<input id="login-email" type="email" autocomplete="email" required></label>
+                    <label>Пароль<input id="login-password" type="password" autocomplete="current-password" required></label>
+                    <button type="submit">Войти</button>
+                </form>
+
+                <form id="register-form" class="panel">
+                    <h2>Регистрация</h2>
+                    <label>Email<input id="register-email" type="email" autocomplete="email" required></label>
+                    <label>Пароль<input id="register-password" type="password" autocomplete="new-password" required minlength="6"></label>
+                    <button type="submit">Создать аккаунт</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="app-view" class="workspace hidden">
+            <header class="topbar">
+                <div>
+                    <p id="user-email" class="eyebrow"></p>
+                    <h1>Список дел</h1>
+                </div>
+                <button id="logout-button" class="ghost-button">Выйти</button>
+            </header>
+
+            <section id="stats" class="stats-grid"></section>
+
+            <section class="content-grid">
+                <aside class="side-panel">
+                    <form id="category-form" class="panel">
+                        <h2>Категории</h2>
+                        <input id="category-id" type="hidden">
+                        <label>Название<input id="category-name" type="text" maxlength="80" required></label>
+                        <label>Цвет<input id="category-color" type="color" value="#2563eb"></label>
+                        <button type="submit">Сохранить категорию</button>
+                        <button id="reset-category" type="button" class="secondary-button">Очистить</button>
+                    </form>
+                    <div id="categories" class="category-list"></div>
+                </aside>
+
+                <section class="main-panel">
+                    <form id="todo-form" class="todo-form panel">
+                        <input id="todo-id" type="hidden">
+                        <label class="wide">Дело<input id="todo-name" type="text" maxlength="160" required></label>
+                        <label>Категория<select id="todo-category"></select></label>
+                        <label>Приоритет<select id="todo-priority">
+                            <option value="0">Низкий</option>
+                            <option value="1" selected>Обычный</option>
+                            <option value="2">Высокий</option>
+                        </select></label>
+                        <label>Срок<input id="todo-due" type="date"></label>
+                        <label class="wide">Заметка<textarea id="todo-notes" maxlength="600" rows="3"></textarea></label>
+                        <label class="checkline"><input id="todo-complete" type="checkbox"> Выполнено</label>
+                        <button type="submit">Сохранить дело</button>
+                        <button id="reset-todo" type="button" class="secondary-button">Новая запись</button>
+                    </form>
+
+                    <div class="filters panel">
+                        <input id="search" type="search" placeholder="Поиск по названию и заметкам">
+                        <select id="filter-status">
+                            <option value="">Все статусы</option>
+                            <option value="false">Активные</option>
+                            <option value="true">Выполненные</option>
+                        </select>
+                        <select id="filter-due">
+                            <option value="">Любой срок</option>
+                            <option value="overdue">Просроченные</option>
+                            <option value="today">Сегодня</option>
+                            <option value="week">На 7 дней</option>
+                            <option value="none">Без срока</option>
+                        </select>
+                        <select id="filter-category"></select>
+                    </div>
+
+                    <div id="todos" class="todo-list"></div>
+                </section>
+            </section>
+        </section>
+
+        <div id="toast" class="toast hidden"></div>
+    </main>
+
+    <script src="js/site.js"></script>
+</body>
+</html>
